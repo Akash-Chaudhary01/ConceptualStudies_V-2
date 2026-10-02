@@ -545,6 +545,610 @@ The student who walks into the board exam **confident** scores better than the s
 
 Want a structured 60-day revision plan? Our [Board Revision Program](/crash-courses) is designed exactly for this phase. [Book a free demo](/contact) today."""
     },
+        {
+        "slug": "class-12-accountancy-study-strategy",
+        "title": "Class 12 Accountancy: Complete Study Strategy for CBSE Boards",
+        "excerpt": "A complete Class 12 Accountancy preparation strategy covering concepts, chapter planning, numerical practice, revision and board exam preparation.",
+        "category": "Accountancy",
+        "cover_image": "https://images.pexels.com/photos/6238048/pexels-photo-6238048.jpeg?auto=compress&cs=tinysrgb&w=940",
+        "read_time": "9 min read",
+        "meta_title": "Class 12 Accountancy Study Strategy for CBSE Boards | Conceptual Studies",
+        "meta_description": "Learn how to prepare for Class 12 Accountancy CBSE boards with a practical study strategy covering concepts, numerical practice, revision and exam preparation.",
+        "content": """## How to Prepare for Class 12 Accountancy
+
+Class 12 Accountancy becomes much easier when you study it as a logical subject rather than a subject based only on memorisation.
+
+A strong preparation strategy should combine **concept clarity, regular numerical practice, revision and exam writing practice**.
+
+## 1. Strengthen Your Class 11 Fundamentals
+
+Before moving deeply into Class 12 Accountancy, revise:
+
+- Journal
+- Ledger
+- Trial Balance
+- Financial Statements
+- Basic accounting principles
+- Debit and credit rules
+
+Strong fundamentals make Class 12 topics easier to understand.
+
+## 2. Understand Concepts Before Practising Questions
+
+Do not start every chapter by memorising journal entries or formats.
+
+First understand:
+
+- Why the transaction is recorded
+- Which accounts are affected
+- Which accounting rule applies
+- How the amount is calculated
+
+Once the concept is clear, solving questions becomes much easier.
+
+## 3. Give Regular Practice to Partnership Accounts
+
+Partnership is an important part of Class 12 Accountancy.
+
+Focus on:
+
+- Fundamentals of Partnership
+- Goodwill
+- Change in Profit-Sharing Ratio
+- Admission of a Partner
+- Retirement and Death of a Partner
+- Dissolution
+
+Study each topic conceptually and then solve questions progressively.
+
+## 4. Prepare Company Accounts Systematically
+
+For Company Accounts, focus on:
+
+- Issue of Shares
+- Forfeiture and Reissue
+- Issue of Debentures
+- Journal Entries
+- Relevant accounting treatments
+
+Practise formats and working notes regularly.
+
+## 5. Practise Financial Statement Analysis
+
+Prepare a separate formula sheet for important ratios and revise it regularly.
+
+Do not only memorise formulas. Understand what each ratio represents and how the result should be interpreted.
+
+## 6. Master Cash Flow Statement
+
+Understand the classification of:
+
+- Operating Activities
+- Investing Activities
+- Financing Activities
+
+Practise complete questions rather than only individual adjustments.
+
+## 7. Maintain an Error Notebook
+
+Every time you make a mistake, write down:
+
+- The question
+- Your mistake
+- Correct treatment
+- Concept involved
+
+Revise this notebook before tests and examinations.
+
+## 8. Follow a Daily Practice Routine
+
+A simple two-hour routine can include:
+
+- 30 minutes concept revision
+- 60 minutes numerical practice
+- 20 minutes error analysis
+- 10 minutes formula and format revision
+
+Consistency is more important than studying for very long hours occasionally.
+
+## 9. Practise Full-Length Papers
+
+Once your syllabus is substantially complete, start solving full-length papers under timed conditions.
+
+After every paper, identify:
+
+- Conceptual mistakes
+- Calculation errors
+- Format errors
+- Time-management problems
+
+## Final Strategy
+
+The ideal Accountancy preparation cycle is:
+
+**Understand → Practise → Analyse Errors → Revise → Test**
+
+Follow this consistently throughout the year rather than depending only on last-minute preparation.
+
+[Book a free demo class](/contact) with Conceptual Studies for concept-based Commerce preparation."""
+    },
+    {
+        "slug": "how-to-score-90-in-class-12-accountancy",
+        "title": "How to Score 90+ in Class 12 Accountancy",
+        "excerpt": "A practical strategy to improve your Class 12 Accountancy score through concept clarity, targeted practice, revision and better answer presentation.",
+        "category": "Accountancy",
+        "cover_image": "https://images.pexels.com/photos/6325953/pexels-photo-6325953.jpeg?auto=compress&cs=tinysrgb&w=940",
+        "read_time": "8 min read",
+        "meta_title": "How to Score 90+ in Class 12 Accountancy | Conceptual Studies",
+        "meta_description": "Follow this practical Class 12 Accountancy preparation strategy to improve accuracy, numerical practice, revision and board exam performance.",
+        "content": """## How Can You Score 90+ in Class 12 Accountancy?
+
+Scoring 90+ in Accountancy requires more than completing the syllabus.
+
+You need a combination of:
+
+- Concept clarity
+- Numerical practice
+- Accuracy
+- Revision
+- Time management
+- Good presentation
+
+## 1. Build Strong Concepts
+
+Do not memorise accounting treatments without understanding them.
+
+For every topic, ask:
+
+**What is happening? Why is it happening? Which accounts are affected?**
+
+This approach helps you handle questions even when their wording changes.
+
+## 2. Practise Accountancy Every Day
+
+Accountancy is a practice-oriented subject.
+
+Even on busy days, solve a few questions instead of completely skipping the subject.
+
+Regular practice improves both speed and accuracy.
+
+## 3. Focus on Your Weak Chapters
+
+After every test, identify the chapters where you make repeated mistakes.
+
+Divide your mistakes into:
+
+- Concept mistakes
+- Calculation mistakes
+- Formula mistakes
+- Format mistakes
+- Time-management mistakes
+
+Then revise the relevant concept before solving more questions.
+
+## 4. Improve Working Notes
+
+Working notes make your calculations clear and organised.
+
+Practise showing calculations for:
+
+- Goodwill
+- New ratio
+- Sacrificing ratio
+- Gaining ratio
+- Revaluation
+- Capital adjustments
+- Cash Flow calculations
+
+## 5. Practise Sample Papers
+
+Start with chapter-wise questions and gradually move towards complete papers.
+
+When solving a full paper:
+
+- Follow the actual time limit
+- Avoid looking at solutions
+- Check your answers afterwards
+- Record every repeated mistake
+
+## 6. Improve Presentation
+
+Keep your answers organised.
+
+Use:
+
+- Clear headings
+- Proper formats
+- Working notes
+- Correct calculations
+- Neat presentation
+
+## 7. Follow a Final-Month Strategy
+
+During the final month, focus more on:
+
+- Full-length papers
+- Previous questions
+- Weak chapters
+- Formulas
+- Formats
+- Error revision
+
+Avoid leaving the entire syllabus for the last few weeks.
+
+## The 90+ Preparation Formula
+
+Think of your preparation as:
+
+**Concepts + Practice + Accuracy + Revision + Time Management**
+
+The objective should not be to solve the maximum number of questions.
+
+The objective should be to solve questions correctly and understand why the solution works.
+
+[Book a free demo class](/contact) with Conceptual Studies for concept-focused Accountancy preparation."""
+    },
+    {
+        "slug": "class-11-accountancy-beginners-guide",
+        "title": "Class 11 Accountancy: Complete Beginner's Guide",
+        "excerpt": "A beginner-friendly Class 11 Accountancy guide covering accounting basics, journal entries, ledger, trial balance, financial statements and study strategy.",
+        "category": "Accountancy",
+        "cover_image": "https://images.pexels.com/photos/5905468/pexels-photo-5905468.jpeg?auto=compress&cs=tinysrgb&w=940",
+        "read_time": "9 min read",
+        "meta_title": "Class 11 Accountancy Beginner's Guide | Conceptual Studies",
+        "meta_description": "Starting Class 11 Accountancy? Learn accounting basics, journal entries, ledger, trial balance and financial statements with a simple study strategy.",
+        "content": """## Starting Class 11 Accountancy?
+
+For many students, Class 11 is the first time they study Accountancy.
+
+Terms such as debit, credit, journal, ledger and trial balance may initially seem confusing. The good news is that Accountancy becomes much easier once you understand the logic behind each step.
+
+## 1. Understand the Accounting Equation
+
+Start with:
+
+**Assets = Capital + Liabilities**
+
+This is one of the fundamental relationships in accounting.
+
+Understanding it helps you see how business transactions affect the financial position of a business.
+
+## 2. Learn Debit and Credit Properly
+
+Do not try to memorise debit and credit rules without understanding them.
+
+For every transaction, identify:
+
+1. The accounts involved
+2. The nature of those accounts
+3. Which account is debited
+4. Which account is credited
+
+Practise simple transactions before moving to complex ones.
+
+## 3. Master Journal Entries
+
+Journal is one of the most important foundations of Accountancy.
+
+Start with:
+
+- Capital introduced
+- Purchase of goods
+- Sale of goods
+- Expenses
+- Income
+- Drawings
+- Credit transactions
+
+Once basic entries become comfortable, move towards more complex situations.
+
+## 4. Understand Ledger
+
+Ledger organises transactions account-wise.
+
+Understand how journal entries are posted into individual ledger accounts and how their balances are determined.
+
+## 5. Learn Trial Balance
+
+Trial Balance brings together the balances of ledger accounts.
+
+Understand:
+
+- Why it is prepared
+- Debit and credit balances
+- Transfer of ledger balances
+- Reasons for differences
+
+## 6. Move Towards Financial Statements
+
+After strengthening Journal, Ledger and Trial Balance, begin Financial Statements.
+
+Focus on:
+
+- Trading Account
+- Profit and Loss Account
+- Balance Sheet
+- Adjustments
+
+Always understand why an item appears in a particular statement.
+
+## Common Mistakes Beginners Make
+
+Avoid:
+
+- Memorising without understanding
+- Skipping basic chapters
+- Practising only solved examples
+- Ignoring mistakes
+- Studying only before examinations
+
+## A Simple Weekly Plan
+
+You can divide your preparation like this:
+
+- Monday — Concepts
+- Tuesday — Journal
+- Wednesday — Ledger
+- Thursday — Trial Balance
+- Friday — Financial Statements
+- Saturday — Mixed questions
+- Sunday — Revision
+
+Adjust the routine according to your school timetable.
+
+## Final Advice
+
+Do not be afraid of Accountancy.
+
+Break every question into smaller steps:
+
+**Identify → Understand → Record → Calculate → Check**
+
+A strong Class 11 foundation will make Class 12 Accountancy significantly easier.
+
+[Book a free demo class](/contact) with Conceptual Studies for concept-focused Commerce learning."""
+    },
+    {
+        "slug": "important-accountancy-chapters-class-12",
+        "title": "Most Important Accountancy Chapters for Class 12",
+        "excerpt": "A practical guide to prioritising Class 12 Accountancy chapters for CBSE preparation without relying on unofficial chapter-wise predictions.",
+        "category": "Accountancy",
+        "cover_image": "https://images.pexels.com/photos/6238048/pexels-photo-6238048.jpeg?auto=compress&cs=tinysrgb&w=940",
+        "read_time": "8 min read",
+        "meta_title": "Most Important Accountancy Chapters for Class 12 CBSE | Conceptual Studies",
+        "meta_description": "Learn how to prioritise Class 12 Accountancy chapters for CBSE preparation and plan Partnership, Company Accounts, Financial Statement Analysis and Cash Flow.",
+        "content": """## Which Class 12 Accountancy Chapters Should You Study First?
+
+Students often ask which Accountancy chapters are most important.
+
+Instead of depending on predictions about individual questions, build your preparation around the prescribed syllabus and give extra practice to chapters that require more numerical application.
+
+## 1. Partnership Firms
+
+Focus on:
+
+- Fundamentals of Partnership
+- Goodwill
+- Change in Profit-Sharing Ratio
+- Admission of a Partner
+- Retirement and Death of a Partner
+- Dissolution
+
+These topics are connected, so learning the underlying concepts is important.
+
+## 2. Company Accounts
+
+Focus on:
+
+- Issue of Shares
+- Forfeiture and Reissue
+- Issue of Debentures
+- Journal Entries
+- Relevant accounting treatments
+
+Practise questions repeatedly so that the accounting treatment becomes familiar.
+
+## 3. Financial Statement Analysis
+
+Create a formula sheet and practise application-based questions.
+
+Do not only memorise formulas. Understand what each ratio measures and how the result should be interpreted.
+
+## 4. Cash Flow Statement
+
+Understand:
+
+- Operating Activities
+- Investing Activities
+- Financing Activities
+- Relevant adjustments
+- Treatment of common items
+
+Practise complete Cash Flow questions.
+
+## How Should You Prioritise?
+
+Use three categories:
+
+### Priority 1
+Chapters where you are already comfortable but need regular revision.
+
+### Priority 2
+Chapters where you understand the concepts but make repeated mistakes.
+
+### Priority 3
+Chapters where your concepts are weak or incomplete.
+
+Spend the most learning time on Priority 2 and Priority 3.
+
+## A Simple Four-Week Plan
+
+### Week 1
+Partnership fundamentals and Goodwill
+
+### Week 2
+Admission, Retirement, Death and Dissolution
+
+### Week 3
+Company Accounts and Financial Statement Analysis
+
+### Week 4
+Cash Flow, mixed practice and full-length papers
+
+Adjust the plan according to your school schedule and preparation level.
+
+## Do Not Ignore the Complete Syllabus
+
+Do not prepare only the chapters you find interesting.
+
+Your final revision should cover the complete prescribed syllabus.
+
+## Final Strategy
+
+Instead of asking:
+
+**"Which chapter will definitely come in the exam?"**
+
+ask:
+
+**"Which chapters do I need to master to be fully prepared?"**
+
+That approach gives you a more reliable preparation strategy.
+
+[Book a free demo class](/contact) with Conceptual Studies for structured Class 12 Accountancy preparation."""
+    },
+    {
+        "slug": "how-to-prepare-for-class-12-economics",
+        "title": "How to Prepare for Class 12 Economics: Complete CBSE Strategy",
+        "excerpt": "A practical Class 12 Economics preparation strategy covering Macroeconomics, Indian Economic Development, numericals, diagrams, revision and board exam writing.",
+        "category": "Economics",
+        "cover_image": "https://images.pexels.com/photos/4144226/pexels-photo-4144226.jpeg?auto=compress&cs=tinysrgb&w=940",
+        "read_time": "9 min read",
+        "meta_title": "How to Prepare for Class 12 Economics CBSE | Conceptual Studies",
+        "meta_description": "Learn how to prepare for Class 12 Economics CBSE with a complete strategy for Macroeconomics, Indian Economic Development, numericals, diagrams and revision.",
+        "content": """## How Should You Prepare for Class 12 Economics?
+
+Class 12 Economics combines conceptual understanding, numerical application, diagrams, definitions and written answers.
+
+A strong preparation strategy needs both understanding and practice.
+
+## Understand the Major Areas
+
+Class 12 Economics includes:
+
+- Introductory Macroeconomics
+- Indian Economic Development
+
+Study each area systematically according to the syllabus prescribed for your examination year.
+
+## 1. Read the Textbook Carefully
+
+Economics contains important definitions, concepts and explanations.
+
+For every chapter:
+
+1. Read the concept
+2. Identify important terms
+3. Understand examples
+4. Make short notes
+5. Practise questions
+
+Avoid memorising entire chapters without understanding them.
+
+## 2. Create a Formula Sheet
+
+For numerical topics, maintain one consolidated formula sheet.
+
+Revise it regularly and practise applying each formula to different types of questions.
+
+## 3. Practise Numericals
+
+For every numerical:
+
+1. Read the question carefully
+2. Identify the concept
+3. Write the formula
+4. Substitute the values
+5. Calculate carefully
+6. Present the answer clearly
+
+Maintain an error log for repeated mistakes.
+
+## 4. Practise Diagrams
+
+For relevant Economics concepts, practise:
+
+- Correct axes
+- Labels
+- Curves
+- Direction of movement
+- Explanation
+
+A diagram should support your answer rather than simply being added unnecessarily.
+
+## 5. Learn Important Definitions
+
+Create a glossary of important terms from your syllabus.
+
+Revise definitions regularly and understand the meaning behind them.
+
+## 6. Improve Long Answers
+
+A structured answer can follow:
+
+**Definition → Explanation → Points → Diagram/Example where relevant → Conclusion**
+
+Always answer according to the requirement of the question.
+
+## 7. Prepare Indian Economic Development Systematically
+
+Use:
+
+- Chapter summaries
+- Short notes
+- Comparison tables
+- Important terms
+- Previous questions
+
+Revise factual concepts repeatedly instead of trying to learn everything in one sitting.
+
+## A 30-Day Revision Plan
+
+### Days 1–10
+Macroeconomics concepts and numerical practice
+
+### Days 11–20
+Indian Economic Development and answer writing
+
+### Days 21–25
+Mixed tests, diagrams and formula revision
+
+### Days 26–30
+Full-length papers and error correction
+
+Adjust the schedule according to your preparation.
+
+## Common Mistakes
+
+Avoid:
+
+- Memorising without understanding
+- Ignoring numericals
+- Not practising diagrams
+- Writing vague definitions
+- Skipping sample papers
+- Leaving revision until the final week
+
+## Final Economics Strategy
+
+Follow this cycle:
+
+**Understand → Make Notes → Practise → Test → Analyse → Revise**
+
+Consistent practice can make Economics much more manageable.
+
+[Book a free demo class](/contact) with Conceptual Studies for concept-based Economics and Commerce preparation."""
+    },
 ]
 
 
@@ -606,4 +1210,4 @@ SEED_REVIEWS = [
         "role": "Parent · Class 12",
         "source": "Google",
     },
-]
+ ]
