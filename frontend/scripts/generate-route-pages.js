@@ -129,7 +129,7 @@ async function main() {
     for (const route of staticRoutes) await renderRoute(route);
 
     // Blog and reviews use API-backed state; keep their entry shells until data hydration is implemented.
-    const allRoutes = [...staticRoutes];
+    const allRoutes = [...staticRoutes, ...entryOnlyRoutes];
 
     const today = new Date().toISOString().slice(0, 10);
     const xml = [
