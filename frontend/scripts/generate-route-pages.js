@@ -11,10 +11,13 @@ const port = Number(process.env.PRERENDER_PORT || 4179);
 
 const staticRoutes = [
   "/", "/about-mentor", "/accountancy", "/economics", "/business-studies",
-  "/crash-courses", "/cuet-preparation", "/reviews", "/results", "/contact",
-  "/blog", "/cities/delhi", "/cities/gurgaon", "/cities/noida",
+  "/crash-courses", "/cuet-preparation", "/results", "/contact",
+  "/cities/delhi", "/cities/gurgaon", "/cities/noida",
   "/cities/mumbai", "/cities/bangalore", "/cities/hyderabad"
 ];
+
+// API-backed routes keep direct-entry shells until their data can be safely hydrated.
+const entryOnlyRoutes = ["/blog", "/reviews"];
 
 function routeFile(route) {
   const clean = route.replace(/^\/+|\/+$/g, "");
@@ -79,13 +82,18 @@ function escapeXml(value) {
 
 async function main() {
   if (!fs.existsSync(rootIndex)) throw new Error(`CRA build output not found: ${rootIndex}`);
-  staticRoutes.forEach(ensureRouteShell);
+  [...staticRoutes, ...entryOnlyRoutes].forEach(ensureRouteShell);
 
   const server = await startStaticServer();
   let browser;
   try {
     browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
     const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on("request", request => {
+      if (/\\/api\\/reviews(?:\\?|$)/.test(request.url())) request.abort().catch(() => {});
+      else request.continue().catch(() => {});
+    });
     page.setDefaultNavigationTimeout(45000);
     page.setDefaultTimeout(30000);
     await page.setViewport({ width: 1365, height: 900 });
@@ -120,24 +128,9 @@ async function main() {
 
     for (const route of staticRoutes) await renderRoute(route);
 
-    // Blog content is API-backed. Discover published article links from the rendered blog index.
-    const blogRoutes = await page.goto(`http://127.0.0.1:${port}/blog`, { waitUntil: "domcontentloaded" })
-      .then(async () => {
-        await new Promise(resolve => setTimeout(resolve, 2500));
-        return page.$$eval('a[href*="/blog/"]', links => [...new Set(links.map(a => {
-          const url = new URL(a.href);
-          return url.origin === location.origin ? url.pathname.replace(/\/$/, "") : null;
-        }).filter(Boolean))]);
-      }).catch(() => []);
+    // Blog and reviews use API-backed state; keep their entry shells until data hydration is implemented.
+    const allRoutes = [...staticRoutes];
 
-    for (const route of blogRoutes) {
-      if (/^\/blog\/[a-z0-9-]+$/i.test(route)) {
-        try { await renderRoute(route, true); }
-        catch (error) { console.warn(`Skipping dynamic blog route ${route}: ${error.message}`); }
-      }
-    }
-
-    const allRoutes = [...new Set([...staticRoutes, ...blogRoutes.filter(r => prerendered.has(r))])];
     const today = new Date().toISOString().slice(0, 10);
     const xml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
