@@ -91,7 +91,9 @@ async function main() {
     const page = await browser.newPage();
     await page.setRequestInterception(true);
     page.on("request", request => {
-      if (request.url().includes("/api/reviews")) request.abort().catch(() => {});
+      let requestOrigin = "";
+      try { requestOrigin = new URL(request.url()).origin; } catch {}
+      if (requestOrigin !== "http://127.0.0.1:" + port) request.abort().catch(() => {});
       else request.continue().catch(() => {});
     });
     page.setDefaultNavigationTimeout(45000);
