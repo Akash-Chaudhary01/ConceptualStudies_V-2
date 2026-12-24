@@ -5,6 +5,7 @@ const puppeteer = require("puppeteer");
 
 const buildDir = path.resolve(__dirname, "..", "build");
 const rootIndex = path.join(buildDir, "index.html");
+const appShell = fs.existsSync(rootIndex) ? fs.readFileSync(rootIndex, "utf8") : "";
 const siteUrl = (process.env.REACT_APP_SITE_URL || "https://conceptualstudies.in").replace(/\/$/, "");
 const port = Number(process.env.PRERENDER_PORT || 4179);
 
@@ -23,7 +24,7 @@ function routeFile(route) {
 function ensureRouteShell(route) {
   const file = routeFile(route);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (!fs.existsSync(file)) fs.copyFileSync(rootIndex, file);
+  if (!fs.existsSync(file)) fs.writeFileSync(file, appShell, "utf8");
 }
 
 function mimeType(file) {
