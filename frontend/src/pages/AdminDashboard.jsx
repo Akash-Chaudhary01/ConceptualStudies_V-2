@@ -35,6 +35,7 @@ export default function AdminDashboard() {
     const [reviews, setReviews] = useState([]);
     const [loading, setLoading] = useState(true);
     const [editingPost, setEditingPost] = useState(null);
+    const [postEditorOpen, setPostEditorOpen] = useState(false);
     const [postForm, setPostForm] = useState(EMPTY_POST);
     const [savingPost, setSavingPost] = useState(false);
     const [postError, setPostError] = useState("");
@@ -82,6 +83,7 @@ export default function AdminDashboard() {
     };
 
     const openNewPost = () => {
+        setPostEditorOpen(true);
         setEditingPost(null);
         setPostForm(EMPTY_POST);
         setPostError("");
@@ -89,6 +91,7 @@ export default function AdminDashboard() {
     };
 
     const openEditPost = (post) => {
+        setPostEditorOpen(true);
         setEditingPost(post.id);
         setPostForm({ ...EMPTY_POST, ...post });
         setPostError("");
@@ -96,6 +99,7 @@ export default function AdminDashboard() {
     };
 
     const closePostEditor = () => {
+        setPostEditorOpen(false);
         setEditingPost(null);
         setPostForm(EMPTY_POST);
         setPostError("");
@@ -134,6 +138,7 @@ export default function AdminDashboard() {
                 setPostSuccess("Blog post created successfully.");
             }
             await refresh();
+            setPostEditorOpen(false);
             setEditingPost(null);
             setPostForm(EMPTY_POST);
         } catch (err) {
@@ -223,7 +228,7 @@ export default function AdminDashboard() {
                                         </button>
                                     </div>
 
-                                    {(editingPost !== null || postForm.title !== "") && (
+                                    {postEditorOpen && (
                                         <form onSubmit={savePost} className="bg-white border border-[#0F2744]/15 rounded-sm p-5 md:p-7 space-y-4" data-testid="admin-blog-editor">
                                             <div className="flex items-center justify-between gap-3">
                                                 <h3 className="font-serif text-2xl text-[#0F2744]">{editingPost ? "Edit blog post" : "New blog post"}</h3>
