@@ -3,9 +3,29 @@ import { Navigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import { useAuth } from "../lib/auth";
 import api from "../lib/api";
-import { Loader2, LogOut, Trash2, Mail, Phone, MapPin } from "lucide-react";
+import { Loader2, LogOut, Trash2, Mail, Phone, MapPin, Plus, Pencil, X, Save } from "lucide-react";
 
 const TABS = ["Leads", "Blog Posts", "Reviews"];
+const EMPTY_POST = {
+    slug: "",
+    title: "",
+    excerpt: "",
+    content: "",
+    category: "Accountancy",
+    cover_image: "",
+    read_time: "5 min read",
+    meta_title: "",
+    meta_description: "",
+    published: false,
+    author: "Komal Sejwal",
+};
+
+function slugify(value) {
+    return value.toLowerCase().trim()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+}
 
 export default function AdminDashboard() {
     const { user, loading: authLoading, logout } = useAuth();
@@ -14,6 +34,12 @@ export default function AdminDashboard() {
     const [posts, setPosts] = useState([]);
     const [reviews, setReviews] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [editingPost, setEditingPost] = useState(null);
+    const [postEditorOpen, setPostEditorOpen] = useState(false);
+    const [postForm, setPostForm] = useState(EMPTY_POST);
+    const [savingPost, setSavingPost] = useState(false);
+    const [postError, setPostError] = useState("");
+    const [postSuccess, setPostSuccess] = useState("");
 
     const refresh = async () => {
         setLoading(true);
@@ -27,9 +53,10 @@ export default function AdminDashboard() {
             setPosts(p.data);
             setReviews(r.data);
         } catch {
-            // 401 handled by redirect
+            // Authentication failures are handled by the auth guard.
+        } finally {
+            setLoading(false);
         }
-        setLoading(false);
     };
 
     useEffect(() => {
@@ -53,6 +80,73 @@ export default function AdminDashboard() {
         if (!window.confirm("Delete this review?")) return;
         await api.delete(`/reviews/${id}`);
         refresh();
+    };
+
+    const openNewPost = () => {
+        setPostEditorOpen(true);
+        setEditingPost(null);
+        setPostForm(EMPTY_POST);
+        setPostError("");
+        setPostSuccess("");
+    };
+
+    const openEditPost = (post) => {
+        setPostEditorOpen(true);
+        setEditingPost(post.id);
+        setPostForm({ ...EMPTY_POST, ...post });
+        setPostError("");
+        setPostSuccess("");
+    };
+
+    const closePostEditor = () => {
+        setPostEditorOpen(false);
+        setEditingPost(null);
+        setPostForm(EMPTY_POST);
+        setPostError("");
+    };
+
+    const updatePostField = (field, value) => {
+        setPostForm((current) => ({
+            ...current,
+            [field]: value,
+            ...(field === "title" && !editingPost && !current.slug ? { slug: slugify(value) } : {}),
+        }));
+    };
+
+    const savePost = async (event) => {
+        event.preventDefault();
+        setSavingPost(true);
+        setPostError("");
+        setPostSuccess("");
+        const payload = {
+            ...postForm,
+            slug: slugify(postForm.slug || postForm.title),
+            title: postForm.title.trim(),
+            excerpt: postForm.excerpt.trim(),
+            content: postForm.content,
+            category: postForm.category.trim(),
+            cover_image: postForm.cover_image.trim(),
+            meta_title: postForm.meta_title.trim(),
+            meta_description: postForm.meta_description.trim(),
+        };
+        try {
+            if (editingPost) {
+                await api.put(`/blog/${editingPost}`, payload);
+                setPostSuccess("Blog post updated successfully.");
+            } else {
+                await api.post("/blog", payload);
+                setPostSuccess("Blog post created successfully.");
+            }
+            await refresh();
+            setPostEditorOpen(false);
+            setEditingPost(null);
+            setPostForm(EMPTY_POST);
+        } catch (err) {
+            const detail = err?.response?.data?.detail;
+            setPostError(typeof detail === "string" ? detail : "Could not save the blog post. Please check your connection and try again.");
+        } finally {
+            setSavingPost(false);
+        }
     };
 
     return (
@@ -123,16 +217,69 @@ export default function AdminDashboard() {
                             )}
 
                             {tab === "Blog Posts" && (
-                                <div className="grid gap-4">
-                                    {posts.map((p) => (
+                                <div className="grid gap-5">
+                                    <div className="flex flex-wrap items-center justify-between gap-3">
+                                        <div>
+                                            <h2 className="font-serif text-2xl text-[#0F2744]">Manage blog posts</h2>
+                                            <p className="text-sm text-[#4A5568] mt-1">Create, edit, save drafts and publish articles.</p>
+                                        </div>
+                                        <button onClick={openNewPost} className="inline-flex items-center gap-2 bg-[#0F2744] text-white px-4 py-2.5 text-sm rounded-sm hover:bg-[#1E4F8C]">
+                                            <Plus className="w-4 h-4" /> New blog post
+                                        </button>
+                                    </div>
+
+                                    {postEditorOpen && (
+                                        <form onSubmit={savePost} className="bg-white border border-[#0F2744]/15 rounded-sm p-5 md:p-7 space-y-4" data-testid="admin-blog-editor">
+                                            <div className="flex items-center justify-between gap-3">
+                                                <h3 className="font-serif text-2xl text-[#0F2744]">{editingPost ? "Edit blog post" : "New blog post"}</h3>
+                                                <button type="button" onClick={closePostEditor} className="p-2 text-[#4A5568] hover:bg-gray-100 rounded-sm" aria-label="Close editor"><X className="w-5 h-5" /></button>
+                                            </div>
+                                            <div className="grid md:grid-cols-2 gap-4">
+                                                <Field label="Title" required><input required value={postForm.title} onChange={(e) => updatePostField("title", e.target.value)} className={inputClass} /></Field>
+                                                <Field label="URL slug" required><input required value={postForm.slug} onChange={(e) => updatePostField("slug", e.target.value)} className={inputClass} placeholder="example-blog-title" /></Field>
+                                                <Field label="Category" required><input required value={postForm.category} onChange={(e) => updatePostField("category", e.target.value)} className={inputClass} /></Field>
+                                                <Field label="Read time"><input value={postForm.read_time} onChange={(e) => updatePostField("read_time", e.target.value)} className={inputClass} /></Field>
+                                                <Field label="Cover image URL" wide><input type="url" value={postForm.cover_image} onChange={(e) => updatePostField("cover_image", e.target.value)} className={inputClass} placeholder="https://..." /></Field>
+                                                <Field label="Author"><input value={postForm.author} onChange={(e) => updatePostField("author", e.target.value)} className={inputClass} /></Field>
+                                            </div>
+                                            <Field label="Excerpt" required><textarea required rows={3} value={postForm.excerpt} onChange={(e) => updatePostField("excerpt", e.target.value)} className={inputClass} /></Field>
+                                            <Field label="Article content (Markdown supported)" required><textarea required rows={16} value={postForm.content} onChange={(e) => updatePostField("content", e.target.value)} className={inputClass + " font-mono text-sm"} placeholder="# Article heading&#10;&#10;Write your article here..." /></Field>
+                                            <div className="border-t border-[#0F2744]/10 pt-4 space-y-4">
+                                                <h4 className="text-sm font-semibold text-[#0F2744]">SEO settings</h4>
+                                                <Field label="Meta title"><input value={postForm.meta_title} onChange={(e) => updatePostField("meta_title", e.target.value)} className={inputClass} /></Field>
+                                                <Field label="Meta description"><textarea rows={2} value={postForm.meta_description} onChange={(e) => updatePostField("meta_description", e.target.value)} className={inputClass} /></Field>
+                                            </div>
+                                            <label className="flex items-center gap-2 text-sm text-[#0F2744]">
+                                                <input type="checkbox" checked={Boolean(postForm.published)} onChange={(e) => updatePostField("published", e.target.checked)} className="accent-[#0F2744]" />
+                                                Publish this post (leave unchecked to save as draft)
+                                            </label>
+                                            {postError && <p role="alert" className="text-sm text-red-600">{postError}</p>}
+                                            {postSuccess && <p role="status" className="text-sm text-green-700">{postSuccess}</p>}
+                                            <div className="flex flex-wrap gap-3">
+                                                <button type="submit" disabled={savingPost} className="inline-flex items-center gap-2 bg-[#0F2744] text-white px-5 py-3 text-sm rounded-sm disabled:opacity-60">
+                                                    {savingPost ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                                                    {savingPost ? "Saving..." : "Save blog post"}
+                                                </button>
+                                                <button type="button" onClick={closePostEditor} className="border border-[#0F2744]/20 text-[#0F2744] px-5 py-3 text-sm rounded-sm">Cancel</button>
+                                            </div>
+                                        </form>
+                                    )}
+
+                                    {posts.length === 0 ? <Empty>No blog posts yet. Select “New blog post” to create one.</Empty> : posts.map((p) => (
                                         <div key={p.id} data-testid={`admin-post-${p.id}`} className="bg-white border border-[#0F2744]/8 rounded-sm p-5 flex items-start justify-between gap-4">
-                                            <div>
-                                                <div className="text-[10px] tracking-[0.2em] uppercase text-[#D4A93A] font-semibold mb-1">{p.category}</div>
+                                            <div className="min-w-0">
+                                                <div className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-[#D4A93A] font-semibold mb-1">
+                                                    <span>{p.category}</span>
+                                                    <span className={p.published ? "text-green-700" : "text-amber-700"}>{p.published ? "Published" : "Draft"}</span>
+                                                </div>
                                                 <h3 className="font-serif text-xl text-[#0F2744]">{p.title}</h3>
                                                 <p className="text-sm text-[#4A5568] mt-1 line-clamp-2">{p.excerpt}</p>
-                                                <div className="text-[11px] text-[#4A5568] mt-2">{p.read_time} · {new Date(p.created_at).toLocaleDateString()}</div>
+                                                <div className="text-[11px] text-[#4A5568] mt-2">{p.read_time} · {p.created_at ? new Date(p.created_at).toLocaleDateString() : ""}</div>
                                             </div>
-                                            <button onClick={() => deletePost(p.id)} data-testid={`admin-delete-post-${p.id}`} className="text-red-600 hover:bg-red-50 rounded-sm p-2"><Trash2 className="w-4 h-4" /></button>
+                                            <div className="flex items-center gap-1 shrink-0">
+                                                <button onClick={() => openEditPost(p)} aria-label={`Edit ${p.title}`} className="text-[#0F2744] hover:bg-blue-50 rounded-sm p-2"><Pencil className="w-4 h-4" /></button>
+                                                <button onClick={() => deletePost(p.id)} data-testid={`admin-delete-post-${p.id}`} aria-label={`Delete ${p.title}`} className="text-red-600 hover:bg-red-50 rounded-sm p-2"><Trash2 className="w-4 h-4" /></button>
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
@@ -159,6 +306,14 @@ export default function AdminDashboard() {
         </>
     );
 }
+
+const inputClass = "mt-1.5 w-full border border-[#0F2744]/20 rounded-sm px-3 py-2.5 text-sm text-[#0F2744] focus:outline-none focus:ring-2 focus:ring-[#D4A93A]/50";
+const Field = ({ label, required, wide, children }) => (
+    <label className={wide ? "block md:col-span-2 text-xs tracking-[0.12em] uppercase font-semibold text-[#4A5568]" : "block text-xs tracking-[0.12em] uppercase font-semibold text-[#4A5568]"}>
+        {label}{required ? " *" : ""}
+        {children}
+    </label>
+);
 
 const Stat = ({ label, value }) => (
     <div className="bg-white border border-[#0F2744]/8 rounded-sm p-5">
