@@ -1,0 +1,63 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy-github-pages.yml"
+      - "CNAME"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-pages-deployment
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build website and generate route entry points
+        run: npm run build
+        env:
+          CI: "false"
+          NODE_OPTIONS: "--openssl-legacy-provider"
+
+      - name: Verify important route entry points
+        run: |
+          test -f build/index.html
+          test -f build/CNAME
+          test -f build/accountancy/index.html
+          test -f build/economics/index.html
+          test -f build/business-studies/index.html
+          test -f build/cities/delhi/index.html
+          test -f build/cities/gurgaon/index.html
+          test -f build/cities/noida/index.html
+          echo "Build and route checks passed."
+
+      - name: Publish website to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: frontend/build
+          force_orphan: true
