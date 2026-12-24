@@ -4,6 +4,8 @@ const SITE_URL = (process.env.REACT_APP_SITE_URL || "https://conceptualstudies.i
 const BRAND = "Conceptual Studies";
 
 export default function SEO({ title, description, path = "/", schema, image }) {
+    const schemaJson = JSON.stringify(schema);
+
     useEffect(() => {
         const fullTitle = title ? `${title} | ${BRAND}` : `${BRAND} — Strong Concepts. Confident Results.`;
         document.title = fullTitle;
@@ -51,10 +53,10 @@ export default function SEO({ title, description, path = "/", schema, image }) {
             const script = document.createElement("script");
             script.type = "application/ld+json";
             script.id = "page-schema";
-            script.text = JSON.stringify(schema);
+            script.text = schemaJson;
             document.head.appendChild(script);
         }
-    }, [title, description, path, image, JSON.stringify(schema)]);
+    }, [title, description, path, image, schemaJson]);
 
     return null;
 }
