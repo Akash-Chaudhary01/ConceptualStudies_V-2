@@ -89,13 +89,7 @@ async function main() {
   try {
     browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
     const page = await browser.newPage();
-    await page.setRequestInterception(true);
-    page.on("request", request => {
-      let requestOrigin = "";
-      try { requestOrigin = new URL(request.url()).origin; } catch {}
-      if (requestOrigin !== "http://127.0.0.1:" + port) request.abort().catch(() => {});
-      else request.continue().catch(() => {});
-    });
+    // Keep browser networking enabled: the built app may load assets from its configured public origin.
     page.setDefaultNavigationTimeout(45000);
     page.setDefaultTimeout(30000);
     await page.setViewport({ width: 1365, height: 900 });
