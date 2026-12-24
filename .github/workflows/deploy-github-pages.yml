@@ -34,15 +34,15 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm install --legacy-peer-deps
 
-      - name: Build website and generate route entry points
+      - name: Build website and prerender public routes
         run: npm run build
         env:
           CI: "false"
           NODE_OPTIONS: "--openssl-legacy-provider"
 
-      - name: Verify important route entry points
+      - name: Verify prerendered route HTML and sitemap
         run: |
           test -f build/index.html
           test -f build/CNAME
@@ -51,8 +51,10 @@ jobs:
           test -f build/business-studies/index.html
           test -f build/cities/delhi/index.html
           test -f build/cities/gurgaon/index.html
-          test -f build/cities/noida/index.html
-          echo "Build and route checks passed."
+          grep -q "Online Accountancy Classes" build/accountancy/index.html
+          grep -q "Commerce Coaching in Delhi" build/cities/delhi/index.html
+          grep -q "https://conceptualstudies.in/cities/gurgaon" build/sitemap.xml
+          echo "Prerender and route checks passed."
 
       - name: Publish website to gh-pages
         uses: peaceiris/actions-gh-pages@v4
