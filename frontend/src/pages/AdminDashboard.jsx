@@ -40,6 +40,10 @@ export default function AdminDashboard() {
     const [savingPost, setSavingPost] = useState(false);
     const [postError, setPostError] = useState("");
     const [postSuccess, setPostSuccess] = useState("");
+    const [reviewFormOpen, setReviewFormOpen] = useState(false);
+    const [reviewForm, setReviewForm] = useState({ name: "", rating: 5, text: "", role: "", source: "Website" });
+    const [savingReview, setSavingReview] = useState(false);
+    const [reviewError, setReviewError] = useState("");
 
     const refresh = async () => {
         setLoading(true);
@@ -111,6 +115,29 @@ export default function AdminDashboard() {
             [field]: value,
             ...(field === "title" && !editingPost && !current.slug ? { slug: slugify(value) } : {}),
         }));
+    };
+
+    const saveReview = async (event) => {
+        event.preventDefault();
+        setSavingReview(true);
+        setReviewError("");
+        try {
+            await api.post("/reviews", {
+                ...reviewForm,
+                name: reviewForm.name.trim(),
+                text: reviewForm.text.trim(),
+                role: reviewForm.role.trim(),
+                rating: Number(reviewForm.rating),
+            });
+            setReviewForm({ name: "", rating: 5, text: "", role: "", source: "Website" });
+            setReviewFormOpen(false);
+            await refresh();
+        } catch (err) {
+            const detail = err?.response?.data?.detail;
+            setReviewError(typeof detail === "string" ? detail : "Could not save the review. Please try again.");
+        } finally {
+            setSavingReview(false);
+        }
     };
 
     const savePost = async (event) => {
@@ -287,14 +314,46 @@ export default function AdminDashboard() {
 
                             {tab === "Reviews" && (
                                 <div className="grid gap-4">
-                                    {reviews.map((r) => (
+                                    <div className="flex flex-wrap items-center justify-between gap-3">
+                                        <div>
+                                            <h2 className="font-serif text-2xl text-[#0F2744]">Manage reviews</h2>
+                                            <p className="text-sm text-[#4A5568] mt-1">Add a testimonial and display it on your website.</p>
+                                        </div>
+                                        <button onClick={() => { setReviewFormOpen((open) => !open); setReviewError(""); }} className="inline-flex items-center gap-2 bg-[#0F2744] text-white px-4 py-2.5 text-sm rounded-sm hover:bg-[#1E4F8C]">
+                                            {reviewFormOpen ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                                            {reviewFormOpen ? "Close form" : "Add review"}
+                                        </button>
+                                    </div>
+
+                                    {reviewFormOpen && (
+                                        <form onSubmit={saveReview} data-testid="admin-review-editor" className="bg-white border border-[#0F2744]/15 rounded-sm p-5 md:p-7 space-y-4">
+                                            <h3 className="font-serif text-2xl text-[#0F2744]">Add a review</h3>
+                                            <div className="grid md:grid-cols-2 gap-4">
+                                                <Field label="Reviewer name" required><input required maxLength={100} value={reviewForm.name} onChange={(e) => setReviewForm((v) => ({ ...v, name: e.target.value }))} className={inputClass} /></Field>
+                                                <Field label="Rating" required>
+                                                    <select required value={reviewForm.rating} onChange={(e) => setReviewForm((v) => ({ ...v, rating: Number(e.target.value) }))} className={inputClass}>
+                                                        {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} / 5 stars</option>)}
+                                                    </select>
+                                                </Field>
+                                                <Field label="Student / parent category"><input maxLength={100} value={reviewForm.role} onChange={(e) => setReviewForm((v) => ({ ...v, role: e.target.value }))} className={inputClass} placeholder="e.g. Parent · Class 12" /></Field>
+                                            </div>
+                                            <Field label="Review text" required><textarea required rows={4} maxLength={2000} value={reviewForm.text} onChange={(e) => setReviewForm((v) => ({ ...v, text: e.target.value }))} className={inputClass} /></Field>
+                                            {reviewError && <p role="alert" className="text-sm text-red-600">{reviewError}</p>}
+                                            <button type="submit" disabled={savingReview} className="inline-flex items-center gap-2 bg-[#0F2744] text-white px-5 py-3 text-sm rounded-sm disabled:opacity-60">
+                                                {savingReview ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                                                {savingReview ? "Saving..." : "Save review"}
+                                            </button>
+                                        </form>
+                                    )}
+
+                                    {reviews.length === 0 ? <Empty>No reviews yet.</Empty> : reviews.map((r) => (
                                         <div key={r.id} data-testid={`admin-review-${r.id}`} className="bg-white border border-[#0F2744]/8 rounded-sm p-5 flex items-start justify-between gap-4">
                                             <div>
                                                 <h3 className="font-serif text-xl text-[#0F2744]">{r.name} <span className="text-xs text-[#4A5568] font-sans">· {r.rating}/5</span></h3>
                                                 <p className="text-sm text-[#0F2744] mt-1 italic">"{r.text}"</p>
                                                 {r.role && <div className="text-[11px] tracking-[0.15em] uppercase text-[#4A5568] mt-2">{r.role}</div>}
                                             </div>
-                                            <button onClick={() => deleteReview(r.id)} data-testid={`admin-delete-review-${r.id}`} className="text-red-600 hover:bg-red-50 rounded-sm p-2"><Trash2 className="w-4 h-4" /></button>
+                                            <button onClick={() => deleteReview(r.id)} data-testid={`admin-delete-review-${r.id}`} className="text-red-600 hover:bg-red-50 rounded-sm p-2" aria-label={`Delete review by ${r.name}`}><Trash2 className="w-4 h-4" /></button>
                                         </div>
                                     ))}
                                 </div>
