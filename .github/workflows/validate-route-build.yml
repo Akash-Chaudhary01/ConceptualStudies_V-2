@@ -9,7 +9,7 @@ on:
       - ".github/workflows/validate-route-build.yml"
   push:
     branches:
-      - seo-technical-fix
+      - seo-prerender-implementation
     paths:
       - "frontend/**"
       - ".github/workflows/validate-route-build.yml"
@@ -35,15 +35,15 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm install --legacy-peer-deps
 
-      - name: Build React app and generate route entry points
+      - name: Build React app and prerender routes
         run: npm run build
         env:
           CI: "false"
           NODE_OPTIONS: "--openssl-legacy-provider"
 
-      - name: Verify generated route entry points
+      - name: Verify generated HTML
         run: |
           test -f build/index.html
           test -f build/accountancy/index.html
@@ -51,4 +51,7 @@ jobs:
           test -f build/business-studies/index.html
           test -f build/cities/delhi/index.html
           test -f build/cities/gurgaon/index.html
-          echo "All required route entry points were generated."
+          grep -q "Online Accountancy Classes" build/accountancy/index.html
+          grep -q "Commerce Coaching in Delhi" build/cities/delhi/index.html
+          grep -q "https://conceptualstudies.in/cities/gurgaon" build/sitemap.xml
+          echo "All prerendered route checks passed."
