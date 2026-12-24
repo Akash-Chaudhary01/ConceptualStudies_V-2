@@ -54,7 +54,7 @@ function startStaticServer() {
       catch { res.writeHead(400).end("Bad request"); return; }
 
       const safePath = path.resolve(buildDir, "." + pathname);
-      if (!safePath.startsWith(buildDir + path.sep) && safePath !== rootIndex) {
+      if (safePath !== buildDir && !safePath.startsWith(buildDir + path.sep)) {
         res.writeHead(403).end("Forbidden"); return;
       }
 
