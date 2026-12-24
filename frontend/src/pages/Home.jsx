@@ -26,7 +26,7 @@ export default function Home() {
             {
                 "@type": "EducationalOrganization",
                 "name": "Conceptual Studies",
-                "url": process.env.REACT_APP_BACKEND_URL,
+                "url": process.env.REACT_APP_SITE_URL || "https://conceptualstudies.in",
                 "telephone": SITE.phone,
                 "email": SITE.email,
                 "description": "Premium online commerce coaching across India for Class 11, Class 12 and CUET aspirants.",
