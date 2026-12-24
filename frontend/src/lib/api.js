@@ -5,7 +5,7 @@ import axios from "axios";
 // environment value always takes precedence.
 const BACKEND_URL = (
     process.env.REACT_APP_BACKEND_URL ||
-    "https://commerce-mastery-8.preview.emergentagent.com"
+    "https://conceptualstudies-v-2.onrender.com"
 ).replace(/\/+$/, "");
 
 export const API = `${BACKEND_URL}/api`;
