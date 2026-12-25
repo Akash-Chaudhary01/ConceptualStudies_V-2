@@ -56,12 +56,21 @@ function mdToHtml(md) {
 
 export default function BlogPost() {
     const { slug } = useParams();
-    const [post, setPost] = useState(null);
-    const [related, setRelated] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const prerenderedPosts = typeof window !== "undefined" && Array.isArray(window.__PRERENDER_BLOG_POSTS__)
+        ? window.__PRERENDER_BLOG_POSTS__
+        : null;
+    const prerenderedPost = prerenderedPosts?.find((item) => item.slug === slug) || null;
+    const [post, setPost] = useState(prerenderedPost);
+    const [related, setRelated] = useState(prerenderedPost && prerenderedPosts
+        ? prerenderedPosts.filter((item) => item.slug !== slug)
+            .sort((a, b) => (a.category === prerenderedPost.category ? -1 : 1))
+            .slice(0, 3)
+        : []);
+    const [loading, setLoading] = useState(!prerenderedPost);
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
+        if (prerenderedPost) return;
         setLoading(true);
         Promise.all([api.get(`/blog/${slug}`), api.get("/blog")])
             .then(([postRes, allRes]) => {
