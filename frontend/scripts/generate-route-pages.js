@@ -1,41 +1,110 @@
 const fs = require("fs");
+const http = require("http");
 const path = require("path");
+const puppeteer = require("puppeteer");
 
-// GitHub Pages serves real files before falling back to 404.html.
-// Create an index.html entry point for every known public React route so
-// direct visits and crawler requests receive HTTP 200 instead of a 404.
 const buildDir = path.resolve(__dirname, "..", "build");
-
 const routes = [
-  "about-mentor",
-  "accountancy",
-  "economics",
-  "business-studies",
-  "crash-courses",
-  "cuet-preparation",
-  "reviews",
-  "results",
-  "contact",
-  "blog",
-  "cities/delhi",
-  "cities/gurgaon",
-  "cities/noida",
-  "cities/mumbai",
-  "cities/bangalore",
-  "cities/hyderabad",
+  "/", "/about-mentor", "/accountancy", "/economics", "/business-studies",
+  "/crash-courses", "/cuet-preparation", "/reviews", "/results", "/contact",
+  "/blog", "/cities/delhi", "/cities/gurgaon", "/cities/noida",
+  "/cities/mumbai", "/cities/bangalore", "/cities/hyderabad",
 ];
 
-const rootIndex = path.join(buildDir, "index.html");
-if (!fs.existsSync(rootIndex)) {
-  throw new Error(`CRA build output not found: ${rootIndex}`);
+const mimeTypes = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((request, response) => {
+      const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+      const requested = path.resolve(buildDir, "." + pathname);
+      if (!requested.startsWith(buildDir)) {
+        response.writeHead(403).end("Forbidden");
+        return;
+      }
+
+      let filePath = requested;
+      try {
+        if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+          filePath = path.join(filePath, "index.html");
+        }
+        if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+          filePath = path.join(buildDir, "index.html");
+        }
+        response.writeHead(200, {
+          "Content-Type": mimeTypes[path.extname(filePath)] || "application/octet-stream",
+        });
+        fs.createReadStream(filePath).pipe(response);
+      } catch (error) {
+        response.writeHead(500).end(error.message);
+      }
+    });
+    server.listen(0, "127.0.0.1", () => {
+      resolve({ server, port: server.address().port });
+    });
+  });
 }
 
-const html = fs.readFileSync(rootIndex, "utf8");
+async function main() {
+  const rootIndex = path.join(buildDir, "index.html");
+  if (!fs.existsSync(rootIndex)) {
+    throw new Error(`CRA build output not found: ${rootIndex}`);
+  }
 
-for (const route of routes) {
-  const routeDir = path.join(buildDir, route);
-  fs.mkdirSync(routeDir, { recursive: true });
-  fs.writeFileSync(path.join(routeDir, "index.html"), html);
+  const { server, port } = await startServer();
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
+
+    const page = await browser.newPage();
+    page.setDefaultNavigationTimeout(45000);
+
+    for (const route of routes) {
+      const url = `http://127.0.0.1:${port}${route}`;
+      await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 }).catch(async () => {
+        console.warn(`Navigation timed out for ${route}; capturing rendered content after a short wait.`);
+        await page.waitForTimeout(2000);
+      });
+
+      await page.waitForSelector("#root");
+      await page.waitForFunction(() => {
+        const root = document.getElementById("root");
+        return root && root.innerText.trim().length > 80;
+      }, { timeout: 15000 }).catch(() => {
+        console.warn(`Rendered content check timed out for ${route}; saving available page output.`);
+      });
+
+      const html = await page.content();
+      const outputPath = route === "/"
+        ? rootIndex
+        : path.join(buildDir, route.slice(1), "index.html");
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, html);
+      console.log(`Prerendered ${route} -> ${path.relative(buildDir, outputPath)}`);
+    }
+  } finally {
+    if (browser) await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
 }
 
-console.log(`Generated ${routes.length} route entry points for GitHub Pages.`);
+main().catch((error) => {
+  console.error("Prerendering failed:", error);
+  process.exit(1);
+});
