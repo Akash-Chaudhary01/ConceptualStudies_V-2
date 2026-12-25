@@ -188,7 +188,16 @@ async function main() {
         });
       }
 
-      const html = await page.content();
+      let html = await page.content();
+      if (route === "/blog" || route.startsWith("/blog/")) {
+        // Persist published data in HTML so React can use it on visitors devices.
+        const serializedPosts = JSON.stringify(posts).replace(/</g, "\\u003c");
+        const bootstrap = `<script>window.__PRERENDER_BLOG_POSTS__=${serializedPosts};</script>`;
+        if (!html.includes("</head>")) {
+          throw new Error(`Cannot persist blog data: missing </head> in ${route}`);
+        }
+        html = html.replace("</head>", `${bootstrap}</head>`);
+      }
       const outputPath = route === "/"
         ? rootIndex
         : path.join(buildDir, route.slice(1), "index.html");
