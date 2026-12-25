@@ -1,11 +1,15 @@
 import { useEffect } from "react";
 
-const SITE_URL = process.env.REACT_APP_BACKEND_URL || "";
+// Canonical public website origin. Never derive SEO URLs from the API host.
+const SITE_URL = "https://conceptualstudies.in";
 const BRAND = "Conceptual Studies";
 
 export default function SEO({ title, description, path = "/", schema, image }) {
     useEffect(() => {
-        const fullTitle = title ? `${title} | ${BRAND}` : `${BRAND} — Strong Concepts. Confident Results.`;
+        const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+        const canonicalUrl = new URL(normalizedPath, SITE_URL).toString();
+        const fullTitle = title ? (title.includes(BRAND) ? title : `${title} | ${BRAND}`) : `${BRAND} — Strong Concepts. Confident Results.`;
+
         document.title = fullTitle;
 
         const setMeta = (name, content, isProperty = false) => {
@@ -24,22 +28,20 @@ export default function SEO({ title, description, path = "/", schema, image }) {
         setMeta("og:title", fullTitle, true);
         setMeta("og:description", desc, true);
         setMeta("og:type", "website", true);
-        setMeta("og:url", `${SITE_URL}${path}`, true);
+        setMeta("og:url", canonicalUrl, true);
         if (image) setMeta("og:image", image, true);
         setMeta("twitter:card", "summary_large_image");
         setMeta("twitter:title", fullTitle);
         setMeta("twitter:description", desc);
 
-        // Canonical
         let canonical = document.querySelector('link[rel="canonical"]');
         if (!canonical) {
             canonical = document.createElement("link");
             canonical.setAttribute("rel", "canonical");
             document.head.appendChild(canonical);
         }
-        canonical.setAttribute("href", `${SITE_URL}${path}`);
+        canonical.setAttribute("href", canonicalUrl);
 
-        // JSON-LD schema
         const existing = document.getElementById("page-schema");
         if (existing) existing.remove();
         if (schema) {
