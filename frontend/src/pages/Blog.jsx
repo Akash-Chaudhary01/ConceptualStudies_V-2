@@ -27,8 +27,10 @@ export default function Blog() {
                 {loading ? (
                     <CardSkeleton count={6} />
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {posts.map((p) => (
+                    <div data-testid="blog-post-list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {posts.length === 0 ? (
+                            <p data-testid="blog-empty-state" className="col-span-full text-[#4A5568]">No articles are available right now. Please check back soon.</p>
+                        ) : posts.map((p) => (
                             <Link
                                 key={p.id}
                                 to={`/blog/${p.slug}`}
