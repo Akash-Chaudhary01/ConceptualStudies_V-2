@@ -121,3 +121,7 @@ async function main() {
   }
 }
 
+main().catch((error) => {
+  console.error("Prerendering failed:", error);
+  process.exit(1);
+});
