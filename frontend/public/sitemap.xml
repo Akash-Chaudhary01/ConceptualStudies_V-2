@@ -1,70 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://conceptualstudies.in/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/about-mentor</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/accountancy</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/economics</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/business-studies</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/crash-courses</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/cuet-preparation</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/results</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/reviews</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://conceptualstudies.in/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
+  <url><loc>https://conceptualstudies.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://conceptualstudies.in/about-mentor</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://conceptualstudies.in/accountancy</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://conceptualstudies.in/economics</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://conceptualstudies.in/business-studies</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://conceptualstudies.in/crash-courses</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://conceptualstudies.in/cuet-preparation</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://conceptualstudies.in/results</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://conceptualstudies.in/reviews</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://conceptualstudies.in/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://conceptualstudies.in/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://conceptualstudies.in/cities/delhi</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://conceptualstudies.in/cities/gurgaon</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://conceptualstudies.in/cities/noida</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://conceptualstudies.in/cities/mumbai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://conceptualstudies.in/cities/bangalore</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://conceptualstudies.in/cities/hyderabad</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
