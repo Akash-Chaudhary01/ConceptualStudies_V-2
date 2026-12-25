@@ -78,7 +78,7 @@ function addBlogPostsToSitemap(posts) {
     return `  <url><loc>https://conceptualstudies.in/blog/${xmlEscape(post.slug)}</loc>${lastmodTag}<changefreq>monthly</changefreq><priority>0.7</priority></url>`;
   }).join("\n");
   if (blogUrls) {
-  sitemap = sitemap.replace(/<url>\s*<loc>https:\/\/conceptualstudies\.in\/blog<\/loc>[\s\S]*?<\/url>/, (match) => match);
+    sitemap = sitemap.replace("</urlset>", `${blogUrls}\n</urlset>`);
   }
   fs.writeFileSync(sitemapPath, sitemap);
   console.log(`Added ${posts.length} individual blog URLs to sitemap.xml.`);
