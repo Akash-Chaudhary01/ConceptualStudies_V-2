@@ -118,7 +118,7 @@ export default function BlogPost() {
             <SEO title={post.meta_title || post.title} description={post.meta_description || post.excerpt} path={`/blog/${post.slug}`} image={post.cover_image} schema={schema} />
             <Breadcrumbs items={[{ to: "/", label: "Home" }, { to: "/blog", label: "Blog" }, { label: post.title }]} />
 
-            <article className="max-w-3xl mx-auto px-5 md:px-8 py-12 md:py-16">
+            <article data-testid="blog-post" className="max-w-3xl mx-auto px-5 md:px-8 py-12 md:py-16">
                 <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-[#4A5568] hover:text-[#0F2744] mb-6">
                     <ArrowLeft className="w-4 h-4" /> All articles
                 </Link>
@@ -133,7 +133,7 @@ export default function BlogPost() {
                     <img src={post.cover_image} alt={post.title} className="w-full h-72 md:h-96 object-cover" />
                 </div>
 
-                <div className="prose-editorial" dangerouslySetInnerHTML={{ __html: mdToHtml(post.content) }} />
+                <div data-testid="blog-post-content" className="prose-editorial" dangerouslySetInnerHTML={{ __html: mdToHtml(post.content) }} />
 
                 {/* Share strip */}
                 <div className="mt-12 border-t border-[#0F2744]/10 pt-6 flex items-center justify-between flex-wrap gap-4">
