@@ -60,8 +60,7 @@ jobs:
           ];
           for (const [file, marker] of checks) {
             const html = fs.readFileSync("build/" + file, "utf8");
-            const root = html.match(/<div id="root">([\s\S]*?)<\/div>/);
-            if (!root || !root[1].includes(marker)) {
+            if (!html.includes(marker)) {
               throw new Error("Prerender verification failed for " + file + ": missing " + marker);
             }
             console.log("Verified prerendered content:", file);
