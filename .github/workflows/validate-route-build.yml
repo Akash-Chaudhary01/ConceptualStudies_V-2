@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Install Chromium prerenderer
+        run: npm install --no-save --no-package-lock puppeteer
+
       - name: Build React app and generate route entry points
         run: npm run build
         env:
