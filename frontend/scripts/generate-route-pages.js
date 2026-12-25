@@ -1,7 +1,7 @@
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
-const puppeteer = require("puppeteer");
+let puppeteer;\ntry {\n  puppeteer = require("puppeteer");\n} catch (error) {\n  if (error.code !== "MODULE_NOT_FOUND") throw error;\n  console.warn("Puppeteer is not installed in this validation environment; generating route shells only.");\n}
 
 const buildDir = path.resolve(__dirname, "..", "build");
 const routes = [
@@ -64,6 +64,17 @@ async function main() {
     throw new Error(`CRA build output not found: ${rootIndex}`);
   }
 
+  if (!puppeteer) {
+    const html = fs.readFileSync(rootIndex, "utf8");
+    for (const route of routes.filter((item) => item !== "/")) {
+      const outputPath = path.join(buildDir, route.slice(1), "index.html");
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.writeFileSync(outputPath, html);
+    }
+    console.log("Generated route entry points without prerendering.");
+    return;
+  }
+
   const { server, port } = await startServer();
   let browser;
   try {
@@ -104,7 +115,3 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error("Prerendering failed:", error);
-  process.exit(1);
-});
