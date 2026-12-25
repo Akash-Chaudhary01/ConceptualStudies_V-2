@@ -7,10 +7,14 @@ import api from "../lib/api";
 import { ChevronRight, Clock } from "lucide-react";
 
 export default function Blog() {
-    const [posts, setPosts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const prerenderedPosts = typeof window !== "undefined" && Array.isArray(window.__PRERENDER_BLOG_POSTS__)
+        ? window.__PRERENDER_BLOG_POSTS__
+        : null;
+    const [posts, setPosts] = useState(prerenderedPosts || []);
+    const [loading, setLoading] = useState(!prerenderedPosts);
 
     useEffect(() => {
+        if (prerenderedPosts) return;
         api.get("/blog").then((r) => {
             setPosts(r.data);
             setLoading(false);
