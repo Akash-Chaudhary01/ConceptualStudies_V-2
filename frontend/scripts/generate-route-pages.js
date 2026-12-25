@@ -159,8 +159,6 @@ async function main() {
         }, posts);
       }
       const url = `http://127.0.0.1:${port}${route}`;
-
-      const url = `http://127.0.0.1:${port}${route}`;
       await page.goto(url, { waitUntil: "networkidle2", timeout: 60000 }).catch(async () => {
         console.warn(`Navigation timed out for ${route}; waiting for route-specific content.`);
       });
@@ -197,6 +195,7 @@ async function main() {
       fs.mkdirSync(path.dirname(outputPath), { recursive: true });
       fs.writeFileSync(outputPath, html);
       console.log(`Prerendered ${route} -> ${path.relative(buildDir, outputPath)}`);
+      await page.close();
     }
   } finally {
     if (browser) await browser.close();
