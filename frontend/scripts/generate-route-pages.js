@@ -1,7 +1,13 @@
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
-let puppeteer;\ntry {\n  puppeteer = require("puppeteer");\n} catch (error) {\n  if (error.code !== "MODULE_NOT_FOUND") throw error;\n  console.warn("Puppeteer is not installed in this validation environment; generating route shells only.");\n}
+let puppeteer;
+try {
+  puppeteer = require("puppeteer");
+} catch (error) {
+  if (error.code !== "MODULE_NOT_FOUND") throw error;
+  console.warn("Puppeteer is not installed in this validation environment; generating route shells only.");
+}
 
 const buildDir = path.resolve(__dirname, "..", "build");
 const routes = [
