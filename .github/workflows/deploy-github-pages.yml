@@ -37,7 +37,7 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Install Chromium prerenderer
-        run: npm install --no-save --no-package-lock puppeteer
+        run: npm install --no-save --no-package-lock --legacy-peer-deps puppeteer
 
       - name: Build website and prerender public routes
         run: npm run build
