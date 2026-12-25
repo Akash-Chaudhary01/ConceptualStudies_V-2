@@ -38,7 +38,7 @@ const xmlEscape = (value) => String(value).replace(/[<>&"']/g, (char) => ({
 }[char]));
 
 async function fetchPublishedPosts() {
-  const backend = (process.env.REACT_APP_BACKEND_URL || "https://conceptualstudies-v-2.onrender.com").replace(/\\/+$/, "");
+  const backend = (process.env.REACT_APP_BACKEND_URL || "https://conceptualstudies-v-2.onrender.com").replace(/\/+$/, "");
   const endpoint = `${backend}/api/blog`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
@@ -69,16 +69,16 @@ function addBlogPostsToSitemap(posts) {
   const sitemapPath = path.join(buildDir, "sitemap.xml");
   if (!fs.existsSync(sitemapPath)) throw new Error("Built sitemap.xml was not found.");
   let sitemap = fs.readFileSync(sitemapPath, "utf8");
-  sitemap = sitemap.replace(/<url>\\s*<loc>https:\/\/conceptualstudies\\.in\/blog<\/loc>[\\s\\S]*?<\/url>/, (match) => match);
+  sitemap = sitemap.replace(/<url>\s*<loc>https:\/\/conceptualstudies\.in\/blog<\/loc>[\s\S]*?<\/url>/, (match) => match);
   const blogUrls = posts.map((post) => {
     const lastmod = post.updated_at || post.created_at;
     const lastmodTag = lastmod && !Number.isNaN(Date.parse(lastmod))
       ? `<lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>`
       : "";
     return `  <url><loc>https://conceptualstudies.in/blog/${xmlEscape(post.slug)}</loc>${lastmodTag}<changefreq>monthly</changefreq><priority>0.7</priority></url>`;
-  }).join("\\n");
+  }).join("\n");
   if (blogUrls) {
-    sitemap = sitemap.replace("</urlset>", `${blogUrls}\\n</urlset>`);
+  sitemap = sitemap.replace(/<url>\s*<loc>https:\/\/conceptualstudies\.in\/blog<\/loc>[\s\S]*?<\/url>/, (match) => match);
   }
   fs.writeFileSync(sitemapPath, sitemap);
   console.log(`Added ${posts.length} individual blog URLs to sitemap.xml.`);
