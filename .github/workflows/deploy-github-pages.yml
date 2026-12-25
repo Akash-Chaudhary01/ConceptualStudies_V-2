@@ -1,6 +1,13 @@
 name: Deploy GitHub Pages
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy-github-pages.yml"
+      - "CNAME"
   push:
     branches:
       - main
@@ -67,7 +74,32 @@ jobs:
           }
           NODE
 
+      - name: Verify published blog articles are prerendered
+        run: |
+          node - <<'NODE'
+          const fs = require("fs");
+          const sitemap = fs.readFileSync("build/sitemap.xml", "utf8");
+          const urls = [...sitemap.matchAll(/<loc>https:\/\/conceptualstudies\.in\/blog\/([^<]+)<\/loc>/g)];
+          if (urls.length === 0) {
+            throw new Error("No individual blog article URLs were added to the sitemap.");
+          }
+          for (const [, slug] of urls) {
+            const file = "build/blog/" + slug + "/index.html";
+            if (!fs.existsSync(file)) throw new Error("Missing prerendered blog article: " + slug);
+            const html = fs.readFileSync(file, "utf8");
+            if (!html.includes('data-testid="blog-post-content"') || !html.includes('"@type":"BlogPosting"')) {
+              throw new Error("Blog article is missing prerendered content or BlogPosting schema: " + slug);
+            }
+            console.log("Verified prerendered blog article:", slug);
+          }
+          const blogIndex = fs.readFileSync("build/blog/index.html", "utf8");
+          if (!blogIndex.includes('data-testid="blog-post-list"')) {
+            throw new Error("Blog listing content was not prerendered.");
+          }
+          NODE
+
       - name: Publish website to gh-pages
+        if: github.event_name == 'push'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
