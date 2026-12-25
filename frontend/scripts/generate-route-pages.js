@@ -153,6 +153,38 @@ async function main() {
     const page = await browser.newPage();
     page.setDefaultNavigationTimeout(60000);
 
+    // Use the public API data fetched at build time. This avoids browser CORS
+    // differences between localhost prerendering and the live website origin.
+    await page.setRequestInterception(true);
+    page.on("request", async (request) => {
+      const requestUrl = new URL(request.url());
+      const apiOrigin = (process.env.REACT_APP_BACKEND_URL || "https://conceptualstudies-v-2.onrender.com").replace(/\\/+$/, "");
+      if (requestUrl.origin === new URL(apiOrigin).origin && requestUrl.pathname.startsWith("/api/blog")) {
+        const origin = request.headers().origin || `http://127.0.0.1:${port}`;
+        let payload;
+        if (requestUrl.pathname === "/api/blog") {
+          payload = posts;
+        } else {
+          const slug = decodeURIComponent(requestUrl.pathname.slice("/api/blog/".length));
+          payload = posts.find((item) => item.slug === slug) || { detail: "Blog post not found" };
+        }
+        await request.respond({
+          status: payload && payload.detail ? 404 : 200,
+          contentType: "application/json",
+          headers: {
+            "access-control-allow-origin": origin,
+            "access-control-allow-credentials": "true",
+            "access-control-allow-methods": "GET, OPTIONS",
+            "access-control-allow-headers": "content-type",
+            vary: "Origin",
+          },
+          body: JSON.stringify(payload),
+        });
+        return;
+      }
+      await request.continue();
+    });
+
     for (const route of routes) {
       const url = `http://127.0.0.1:${port}${route}`;
       await page.goto(url, { waitUntil: "networkidle2", timeout: 60000 }).catch(async () => {
