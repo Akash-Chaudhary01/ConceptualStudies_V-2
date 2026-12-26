@@ -89,6 +89,19 @@ async function main() {
   try {
     browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
     const page = await browser.newPage();
+    const browserDiagnostics = { pageErrors: [], consoleErrors: [], failedRequests: [], badResponses: [] };
+    page.on("pageerror", error => browserDiagnostics.pageErrors.push(error.message));
+    page.on("console", message => {
+      if (message.type() === "error") browserDiagnostics.consoleErrors.push(message.text());
+    });
+    page.on("requestfailed", request => browserDiagnostics.failedRequests.push({
+      url: request.url(), error: request.failure()?.errorText || "unknown"
+    }));
+    page.on("response", response => {
+      if (response.status() >= 400) browserDiagnostics.badResponses.push({
+        url: response.url(), status: response.status()
+      });
+    });
     // Keep browser networking enabled: the built app may load assets from its configured public origin.
     page.setDefaultNavigationTimeout(45000);
     page.setDefaultTimeout(30000);
@@ -110,12 +123,21 @@ async function main() {
         const root = document.querySelector("#root");
         return root && root.querySelector("h1") && root.innerText.trim().length > 40;
       }, { timeout: 45000 }).catch(async error => {
-        const diagnostics = await page.evaluate(() => ({
+        const pageState = await page.evaluate(() => ({
           url: location.href,
+          title: document.title,
           rootHtml: document.querySelector("#root")?.innerHTML.slice(0, 1500) || "",
-          title: document.title
+          bodyText: document.body?.innerText.slice(0, 1200) || "",
+          scripts: Array.from(document.scripts).map(script => ({
+            src: script.src || "[inline]", type: script.type || "classic"
+          })),
+          resources: performance.getEntriesByType("resource")
+            .filter(entry => /\\.js(?:\\?|$)/i.test(entry.name))
+            .map(entry => ({ name: entry.name, duration: Math.round(entry.duration), transferSize: entry.transferSize }))
         }));
-        throw new Error(`React content did not render for ${route}: ${JSON.stringify(diagnostics)}; ${error.message}`);
+        throw new Error(`React content did not render for ${route}: ${JSON.stringify({
+          ...pageState, browserDiagnostics
+        })}; ${error.message}`);
       });
       if (isBlogPost) {
         await page.waitForFunction(() => {
