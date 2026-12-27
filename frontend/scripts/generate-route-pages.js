@@ -75,7 +75,7 @@ function addBlogPostsToSitemap(posts) {
     const lastmodTag = lastmod && !Number.isNaN(Date.parse(lastmod))
       ? `<lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>`
       : "";
-    return `  <url><loc>https://conceptualstudies.in/blog/${xmlEscape(post.slug)}</loc>${lastmodTag}<changefreq>monthly</changefreq><priority>0.7</priority></url>`;
+    return `  <url><loc>https://conceptualstudies.in/blog/${xmlEscape(post.slug)}/</loc>${lastmodTag}<changefreq>monthly</changefreq><priority>0.7</priority></url>`;
   }).join("\n");
   if (blogUrls) {
     sitemap = sitemap.replace("</urlset>", `${blogUrls}\n</urlset>`);
