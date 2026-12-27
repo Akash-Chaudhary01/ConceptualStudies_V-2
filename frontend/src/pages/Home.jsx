@@ -17,7 +17,19 @@ export default function Home() {
     const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
-        api.get("/reviews").then((r) => setReviews(r.data)).catch(() => {});
+        api.get("/reviews")
+            .then((response) => {
+                const payload = response?.data;
+                const list = Array.isArray(payload)
+                    ? payload
+                    : Array.isArray(payload?.reviews)
+                        ? payload.reviews
+                        : Array.isArray(payload?.items)
+                            ? payload.items
+                            : [];
+                setReviews(list);
+            })
+            .catch(() => setReviews([]));
     }, []);
 
     const schema = {
