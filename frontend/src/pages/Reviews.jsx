@@ -10,7 +10,23 @@ export default function Reviews() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        api.get("/reviews").then((r) => { setReviews(r.data); setLoading(false); }).catch(() => setLoading(false));
+        api.get("/reviews")
+            .then((response) => {
+                const payload = response?.data;
+                const list = Array.isArray(payload)
+                    ? payload
+                    : Array.isArray(payload?.reviews)
+                        ? payload.reviews
+                        : Array.isArray(payload?.items)
+                            ? payload.items
+                            : [];
+                setReviews(list);
+                setLoading(false);
+            })
+            .catch(() => {
+                setReviews([]);
+                setLoading(false);
+            });
     }, []);
 
     const schema = {
