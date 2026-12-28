@@ -7,79 +7,79 @@ import { CheckCircle2, MapPin } from "lucide-react";
 
 export default function CityPage() {
     const { city } = useParams();
-    const data = CITIES.find((c) => c.slug === city);
+    const data = CITIES.find((item) => item.slug === city);
     if (!data) return <Navigate to="/" replace />;
 
     const schema = {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": `Conceptual Studies — Commerce Coaching in ${data.name}`,
-        "description": `Online Commerce coaching for Class 11, Class 12 and CUET students in ${data.name}, ${data.region}.`,
+        "@type": "Service",
+        "name": `Online Commerce coaching for students in ${data.name}`,
+        "serviceType": "Live online Commerce coaching",
+        "provider": {
+            "@type": "EducationalOrganization",
+            "name": "Conceptual Studies",
+            "url": "https://conceptualstudies.in",
+        },
         "areaServed": { "@type": "City", "name": data.name },
+        "description": `Live online Accountancy, Economics and Business Studies coaching for Class 11, Class 12 and CUET students in ${data.name}.`,
     };
 
     return (
         <>
             <SEO
-                title={`Commerce Coaching in ${data.name} — Accountancy, Economics, Business Studies`}
-                description={`Premium online Commerce coaching in ${data.name} (${data.region}) for Class 11 and Class 12. Accountancy, Economics, Business Studies and CUET preparation by Komal Sejwal.`}
+                title={`Online Commerce Coaching in ${data.name} | Conceptual Studies`}
+                description={`Live online Commerce coaching in ${data.name} for Class 11, Class 12 and CUET. Learn Accountancy, Economics and Business Studies with Komal Sejwal.`}
                 path={`/cities/${data.slug}`}
                 schema={schema}
             />
             <PageHero
-                kicker={`${data.region} · Online`}
-                title={`Commerce Coaching in ${data.name}`}
-                subtitle={`Online Accountancy, Economics and Business Studies coaching for Class 11, Class 12 and CUET aspirants across ${data.name} — from ${data.focus}.`}
+                kicker={`${data.region} · Live online classes`}
+                title={`Online Commerce Coaching in ${data.name}`}
+                subtitle={`Accountancy, Economics and Business Studies for Class 11, Class 12 and CUET students in ${data.focus}.`}
             />
             <Breadcrumbs items={[{ to: "/", label: "Home" }, { label: data.name }]} />
 
             <section className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 py-16 md:py-20">
                 <div className="grid lg:grid-cols-3 gap-10 lg:gap-14">
                     <div className="lg:col-span-2 prose-editorial">
-                        <h2>Why students in {data.name} choose Conceptual Studies</h2>
-                        <p>
-                            Commerce students in <strong>{data.name}</strong> face a particular challenge — board syllabus depth combined with the new CUET MCQ pattern. Most local tuitions teach to memorise. We don't. We teach the <strong>why</strong> behind every entry, every formula, every principle.
-                        </p>
-                        <p>
-                            Our classes are fully online and live. Students from <strong>{data.focus}</strong> attend the same batches as students across India — small batches, personal attention, and a recorded library for revision. No commute. No compromise on quality.
-                        </p>
+                        <h2>Commerce coaching for students across {data.name}</h2>
+                        <p>{data.localIntro || `Students in ${data.name} can join live online Commerce classes from home. Conceptual Studies teaches Accountancy, Economics and Business Studies for Class 11, Class 12 and CUET aspirants.`}</p>
 
-                        <h3>What you get</h3>
+                        <h3>Learning support for {data.name} students</h3>
+                        <p>{data.localNeeds || "Classes combine concept explanation, worked examples, board-oriented practice, revision and regular doubt support."}</p>
+
+                        <h3>How online classes work</h3>
+                        <p>Students attend live interactive classes online. This is an online coaching service area, not a local classroom or branch. Conceptual Studies has its physical office in Faridabad, Haryana; students in {data.name} attend remotely.</p>
                         <ul>
-                            <li>Live online classes via Zoom — 5–6 days a week</li>
-                            <li>Recordings of every class available within hours</li>
-                            <li>Weekly assessments + detailed feedback</li>
-                            <li>Monthly parent-teacher meetings</li>
-                            <li>Free Q&A doubt-clearing sessions every week</li>
-                            <li>Full coverage of CBSE, ISC, HBSE and State Boards</li>
-                            <li>Dedicated CUET Commerce Preparation track</li>
+                            <li>Live online classes for Accountancy, Economics and Business Studies</li>
+                            <li>Board-focused practice for CBSE, ISC, HBSE and major State Boards</li>
+                            <li>CUET Commerce preparation with objective practice</li>
+                            <li>Class recordings for revision and catch-up</li>
+                            <li>Regular assessments, feedback and doubt-clearing support</li>
                         </ul>
 
-                        <h3>Subjects taught</h3>
-                        <p>Full syllabus coverage for:</p>
+                        <h3>Discuss a study plan with Komal Sejwal</h3>
+                        <p>{data.localSupport || "Book a free demo to discuss the student's current level, subject priorities and learning goals before deciding whether to enrol."}</p>
+
+                        <h3>Subjects available</h3>
                         <ul>
-                            {SUBJECTS.map((s) => (
-                                <li key={s.slug}><strong>{s.title}</strong> — {s.summary}</li>
+                            {SUBJECTS.map((subject) => (
+                                <li key={subject.slug}><strong>{subject.title}</strong> — {subject.summary}</li>
                             ))}
                         </ul>
-
-                        <h3>How it works for {data.name} students</h3>
-                        <p>
-                            Step 1 — Book a free demo class. Pick any evening slot. Step 2 — Attend one full class with Komal and judge for yourself. Step 3 — If concepts feel clearer, enroll. If not, no commitment — keep the free study plan we share.
-                        </p>
                     </div>
 
                     <aside className="space-y-6 lg:sticky lg:top-24 h-fit">
                         <div className="bg-white border border-[#0F2744]/10 rounded-sm p-6">
                             <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#D4A93A] font-semibold mb-3">
-                                <MapPin className="w-3.5 h-3.5" /> {data.region}
+                                <MapPin className="w-3.5 h-3.5" /> Online service area · {data.name}
                             </div>
-                            <h3 className="font-serif text-xl text-[#0F2744] mb-4">Why parents in {data.name} prefer us</h3>
+                            <h3 className="font-serif text-xl text-[#0F2744] mb-4">What students can expect</h3>
                             <ul className="space-y-2">
-                                {WHY_US.slice(0, 5).map((w) => (
-                                    <li key={w.title} className="flex items-start gap-2 text-sm">
+                                {WHY_US.slice(0, 5).map((item) => (
+                                    <li key={item.title} className="flex items-start gap-2 text-sm">
                                         <CheckCircle2 className="w-4 h-4 text-[#D4A93A] mt-0.5 shrink-0" />
-                                        <span className="text-[#0F2744] font-medium">{w.title}</span>
+                                        <span className="text-[#0F2744] font-medium">{item.title}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -89,7 +89,7 @@ export default function CityPage() {
                 </div>
             </section>
 
-            <CTABanner text={`Looking for trusted Commerce coaching in ${data.name}? Start with a free demo.`} />
+            <CTABanner text={`Looking for online Commerce coaching in ${data.name}? Start with a free demo.`} />
         </>
     );
 }
