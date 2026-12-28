@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - seo-technical-fix
+      - seo-approved-workstreams-dec-2026
     paths:
       - "frontend/**"
       - ".github/workflows/validate-route-build.yml"
@@ -68,4 +69,32 @@ jobs:
               console.log("Found generated route:", file);
             }
           }
+          NODE
+      - name: Verify approved SEO workstreams
+        run: |
+          node - <<'NODE'
+          const fs = require("fs");
+          const read = (file) => fs.readFileSync(file, "utf8");
+          const home = read("build/index.html");
+          const delhi = read("build/cities/delhi/index.html");
+          const gurgaon = read("build/cities/gurgaon/index.html");
+          const contact = read("build/contact/index.html");
+          const predictor = read("build/index.html");
+          const checks = [
+            ["FAQ answer is present in prerendered HTML", home.includes("We teach Class 11 and Class 12 Commerce students")],
+            ["FAQ section contains semantic details markup", home.includes("<details") && home.includes("<summary")],
+            ["Delhi page has distinct local copy", delhi.includes("central, north, west or south Delhi")],
+            ["Gurgaon page has distinct local copy", gurgaon.includes("across different sectors")],
+            ["Delhi and Gurgaon are described as online service areas", delhi.includes("not a local classroom or branch") && gurgaon.includes("not a local classroom or branch")],
+            ["Faridabad is identified as the physical office", contact.includes("Physical office in Faridabad, Haryana")],
+            ["Unrelated Greater Noida listing is absent from contact and city pages", !/Greater Noida/i.test(contact + delhi + gurgaon)],
+            ["Score tool explains its weighted calculation", predictor.includes("Accountancy") && predictor.includes("40%") && predictor.includes("not a statistically validated prediction")],
+            ["Score tool does not apply arbitrary confidence gains", !predictor.includes("97/100 Topper Zone") && !predictor.includes("GAINS")],
+          ];
+          let failed = false;
+          for (const [label, passed] of checks) {
+            console.log((passed ? "PASS " : "FAIL ") + label);
+            if (!passed) failed = true;
+          }
+          if (failed) process.exit(1);
           NODE
