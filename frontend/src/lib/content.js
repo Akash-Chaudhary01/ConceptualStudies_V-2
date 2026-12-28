@@ -170,9 +170,25 @@ export const SAMPLE_QUESTIONS = {
 
 // City landing pages
 export const CITIES = [
-    { slug: "delhi", name: "Delhi", region: "Delhi NCR", focus: "Connaught Place, Rohini, Dwarka, South Delhi" },
-    { slug: "gurgaon", name: "Gurgaon", region: "Delhi NCR", focus: "Sector 14, DLF, Sushant Lok, Sohna Road" },
-    { slug: "noida", name: "Noida", region: "Delhi NCR", focus: "Sector 18, Greater Noida, Noida Extension" },
+    {
+        slug: "delhi",
+        name: "Delhi",
+        region: "Delhi NCR",
+        focus: "Connaught Place, Rohini, Dwarka and South Delhi",
+        localIntro: "Students in Delhi can join live Commerce classes from home, whether they are based in central, north, west or south Delhi. The programme is designed for Class 11, Class 12 and CUET learners who need a clear routine across schoolwork, revision and exam preparation.",
+        localNeeds: "Delhi students often need support that connects classroom concepts with board-style written answers and CUET objective practice. Lessons therefore combine explanation, guided examples, regular topic checks and time to resolve doubts.",
+        localSupport: "Families can discuss a suitable online batch, subject priorities and a study routine in the free demo. Progress can be reviewed through assessments and parent communication.",
+    },
+    {
+        slug: "gurgaon",
+        name: "Gurgaon",
+        region: "Delhi NCR",
+        focus: "Sector 14, DLF, Sushant Lok and Sohna Road",
+        localIntro: "Conceptual Studies supports Gurgaon students through live online Commerce coaching, so learners can attend from home across different sectors without travelling to a tuition centre. Classes cover Accountancy, Economics and Business Studies for Class 11, Class 12 and CUET.",
+        localNeeds: "A useful study plan for Gurgaon learners needs to fit around school timings and a busy weekly routine. Students work through concepts, numerical and written practice, chapter revision and CUET-style questions with regular opportunities to ask doubts.",
+        localSupport: "Parents can use the free demo to understand the teaching approach, discuss the student's current level and identify which subjects need more attention. Assessments and progress discussions help keep the learning plan on track.",
+    },
+    { slug: "noida", name: "Noida", region: "Delhi NCR", focus: "Sector 18, Sector 62 and Sector 137" },
     { slug: "mumbai", name: "Mumbai", region: "Maharashtra", focus: "Andheri, Bandra, Powai, Thane" },
     { slug: "bangalore", name: "Bangalore", region: "Karnataka", focus: "Koramangala, HSR Layout, Whitefield, Indiranagar" },
     { slug: "hyderabad", name: "Hyderabad", region: "Telangana", focus: "Hitech City, Gachibowli, Banjara Hills, Kondapur" },
