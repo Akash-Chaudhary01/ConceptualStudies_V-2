@@ -69,8 +69,9 @@ export default function Contact() {
                             <MapPin className="w-5 h-5 text-[#D4A93A] mt-0.5" />
                             <div>
                                 <div className="text-xs tracking-[0.18em] uppercase text-[#D4A93A] font-semibold">Reach</div>
-                                <div className="font-serif text-xl mt-1">Online Commerce Coaching Across India</div>
-                                <div className="text-sm text-white/70 mt-2">Delhi NCR · Gurgaon · Noida · Mumbai · Bangalore · Hyderabad and beyond.</div>
+                                <div className="font-serif text-xl mt-1">Physical office in Faridabad, Haryana</div>
+                                <div className="text-sm text-white/70 mt-2">Delhi and Gurgaon are online coaching service areas. Classes are conducted online; we do not operate physical teaching centres in these cities.</div>
+                                <div className="text-xs text-white/60 mt-3">For office visits, please contact us first to confirm arrangements.</div>
                             </div>
                         </div>
                     </div>

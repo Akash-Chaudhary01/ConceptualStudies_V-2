@@ -9,7 +9,6 @@ import ScorePredictor from "../components/ScorePredictor";
 import { SITE, SUBJECTS, WHY_US, JOURNEY, OUTCOMES, FAQS, CRASH_COURSES, CUET_FEATURES, ASSETS } from "../lib/content";
 import { useEffect, useState } from "react";
 import api from "../lib/api";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
 
 const BADGES = ["CBSE", "ISC", "HBSE", "State Boards", "CUET", "Online Across India"];
 
@@ -388,18 +387,19 @@ export default function Home() {
                     <div className="text-xs tracking-[0.2em] uppercase text-[#D4A93A] font-semibold mb-3">FAQ</div>
                     <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F2744]">Common questions</h2>
                 </div>
-                <Accordion type="single" collapsible className="space-y-3">
+                <div className="space-y-3">
                     {FAQS.map((f, i) => (
-                        <AccordionItem key={i} value={`f${i}`} data-testid={`faq-item-${i}`} className="bg-white border border-[#0F2744]/10 rounded-sm px-5">
-                            <AccordionTrigger className="text-left text-base md:text-lg font-semibold font-sans text-[#0F2744] hover:no-underline py-5">
+                        <details key={i} data-testid={`faq-item-${i}`} className="group bg-white border border-[#0F2744]/10 rounded-sm px-5">
+                            <summary className="cursor-pointer list-none py-5 pr-8 text-left text-base md:text-lg font-semibold text-[#0F2744] relative">
                                 {f.q}
-                            </AccordionTrigger>
-                            <AccordionContent className="text-[#4A5568] pb-5 leading-relaxed text-base">
-                                {f.a}
-                            </AccordionContent>
-                        </AccordionItem>
+                                <span aria-hidden="true" className="absolute right-1 top-5 text-[#D4A93A] text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                            </summary>
+                            <div className="pb-5 text-[#4A5568] leading-relaxed text-base">
+                                <p>{f.a}</p>
+                            </div>
+                        </details>
                     ))}
-                </Accordion>
+                </div>
             </section>
 
             {/* Demo Form */}
