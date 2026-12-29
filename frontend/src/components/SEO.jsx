@@ -7,7 +7,8 @@ const BRAND = "Conceptual Studies";
 export default function SEO({ title, description, path = "/", schema, image }) {
     useEffect(() => {
         const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-        const canonicalUrl = new URL(normalizedPath, SITE_URL).toString();
+        const canonicalPath = normalizedPath === "/" ? "/" : normalizedPath.replace(/\/+$/, "") + "/";
+        const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
         const fullTitle = title ? (title.includes(BRAND) ? title : `${title} | ${BRAND}`) : `${BRAND} — Strong Concepts. Confident Results.`;
 
         document.title = fullTitle;
