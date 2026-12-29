@@ -16,14 +16,14 @@ function bandLabel(score) {
 
 export default function ScorePredictor() {
     const [scores, setScores] = useState({ accountancy: 75, economics: 75, businessStudies: 75 });
-    const [confidence, setConfidence] = useState("average");
+    const [confidence, setConfidence] = useState("moderate");
     const [submitted, setSubmitted] = useState(false);
 
     const weightedScore = Math.round(SUBJECTS.reduce((sum, subject) => sum + scores[subject.key] * subject.weight, 0));
     const band = bandLabel(weightedScore);
     const reset = () => {
         setScores({ accountancy: 75, economics: 75, businessStudies: 75 });
-        setConfidence("average");
+        setConfidence("moderate");
         setSubmitted(false);
     };
 
