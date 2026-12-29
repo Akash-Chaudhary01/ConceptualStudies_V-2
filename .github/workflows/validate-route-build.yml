@@ -80,6 +80,7 @@ jobs:
           const gurgaon = read("build/cities/gurgaon/index.html");
           const contact = read("build/contact/index.html");
           const predictor = read("build/index.html");
+          const footer = read("src/components/Footer.jsx");
           const checks = [
             ["FAQ answer is present in prerendered HTML", home.includes("We teach Class 11 and Class 12 Commerce students")],
             ["FAQ section contains semantic details markup", home.includes("<details") && home.includes("<summary")],
@@ -90,6 +91,8 @@ jobs:
             ["Unrelated Greater Noida listing is absent from contact and city pages", !/Greater Noida/i.test(contact + delhi + gurgaon)],
             ["Score tool explains its weighted calculation", predictor.includes("Accountancy") && predictor.includes("40%") && predictor.includes("not a statistically validated prediction")],
             ["Score tool does not apply arbitrary confidence gains", !predictor.includes("97/100 Topper Zone") && !predictor.includes("GAINS")],
+            ["Footer identifies Faridabad as the physical office", footer.includes("Physical office: Faridabad, Haryana")],
+            ["Footer clarifies Delhi and Gurgaon are online service areas", footer.includes("Delhi and Gurgaon are online service areas")],
           ];
           let failed = false;
           for (const [label, passed] of checks) {
