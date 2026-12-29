@@ -133,9 +133,9 @@ export default function Home() {
         </h2>
 
         <p className="mt-6 text-[#4A5568] leading-8 max-w-4xl mx-auto">
-            Conceptual Studies offers live online Commerce coaching for <strong>Class 11, Class 12 and CUET</strong> students across India. Under the guidance of <strong>Komal Sejwal</strong>, students learn <strong>Accountancy, Economics and Business Studies</strong> through a concept-first approach that builds strong fundamentals instead of rote memorisation.
+            Conceptual Studies provides live online Commerce coaching for <strong>Class 11, Class 12 and CUET</strong> students across India. Guided by <strong>Komal Sejwal</strong>, students learn <strong>Accountancy, Economics and Business Studies</strong> through clear explanations, practical examples and a concept-first teaching approach.
             <br /><br />
-            Our structured classes are designed for <strong>CBSE, ISC, HBSE and State Boards</strong>, with regular assessments, personalised mentoring and continuous doubt support. Whether you're preparing for board exams or CUET, Conceptual Studies helps students strengthen concepts, improve academic performance and build strong concepts, improve board exam performance and prepare confidently for future academic success..
+            Our classes support students following <strong>CBSE, ISC, HBSE and other State Boards</strong>. With regular assessments, personalised mentoring and ongoing doubt support, we help students strengthen their understanding, prepare effectively for examinations and approach their academic goals with confidence.
         </p>
 
     </div>
