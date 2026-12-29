@@ -54,7 +54,10 @@ export default function Footer() {
                         </li>
                         <li className="flex items-start gap-2">
                             <MapPin className="w-4 h-4 mt-0.5 text-[#D4A93A]" />
-                            <span>Online Commerce Coaching Across India</span>
+                            <span>
+                                <strong className="block text-white">Physical office: Faridabad, Haryana</strong>
+                                <span className="block text-white/70">Online coaching available across India. Delhi and Gurgaon are online service areas.</span>
+                            </span>
                         </li>
                         <li className="flex items-start gap-2">
                             <Instagram className="w-4 h-4 mt-0.5 text-[#D4A93A]" />
